@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(41);
+select plan(44);
 
 -- ---------- fixtures (run as postgres) ----------
 create or replace function pg_temp.mk_user(p_id uuid, p_email text) returns void language sql as $$
@@ -30,9 +30,9 @@ insert into public.user_roles (user_id, role) values
 insert into public.qualifications (id, slug, name, status) values ('a0000000-0000-0000-0000-000000000001', 'test-qual', 'Test qualification', 'published');
 insert into public.exam_levels (id, qualification_id, slug, name, status) values ('a0000000-0000-0000-0000-000000000002', 'a0000000-0000-0000-0000-000000000001', 'test-level', 'Test level', 'published');
 insert into public.subjects (id, exam_level_id, slug, name, status) values ('a0000000-0000-0000-0000-000000000003', 'a0000000-0000-0000-0000-000000000002', 'test-subject', 'Test subject', 'published');
-insert into public.courses (id, subject_id, slug, title, status, price_minor, access_days) values
-  ('c0000000-0000-0000-0000-000000000001', 'a0000000-0000-0000-0000-000000000003', 'published-course', 'Published course', 'published', 150000, 365),
-  ('c0000000-0000-0000-0000-000000000002', 'a0000000-0000-0000-0000-000000000003', 'draft-course', 'Draft course', 'draft', 0, null);
+insert into public.courses (id, subject_id, slug, title, status, price_minor, access_days, syllabus_version, technical_ref_date, last_review_on, next_review_on) values
+  ('c0000000-0000-0000-0000-000000000001', 'a0000000-0000-0000-0000-000000000003', 'published-course', 'Published course', 'published', 150000, 365, 'T', '2026-01-01', '2026-01-02', '2027-01-02'),
+  ('c0000000-0000-0000-0000-000000000002', 'a0000000-0000-0000-0000-000000000003', 'draft-course', 'Draft course', 'draft', 0, null, null, null, null, null);
 insert into public.modules (id, course_id, title, position, status) values ('d0000000-0000-0000-0000-000000000001', 'c0000000-0000-0000-0000-000000000001', 'Module 1', 1, 'published');
 insert into public.lessons (id, module_id, title, position) values
   ('e0000000-0000-0000-0000-000000000001', 'd0000000-0000-0000-0000-000000000001', 'Lesson 1', 1),
@@ -144,6 +144,18 @@ reset role;
 select pg_temp.act_as('11111111-1111-1111-1111-111111111111');
 select ok(not public.can_access_course('c0000000-0000-0000-0000-000000000001'), 'suspended student loses access');
 reset role;
+
+-- Student directory
+select pg_temp.act_as('22222222-2222-2222-2222-222222222222');
+select throws_ok($$select * from public.admin_list_users()$$, '42501', null, 'students cannot list users');
+reset role;
+select pg_temp.act_as('33333333-3333-3333-3333-333333333333');
+select is((select count(*) from public.admin_list_users('student.b'))::int, 1, 'admin can search users by email');
+reset role;
+
+-- AQM s.11.3 currency fields
+select throws_ok($$update public.courses set status = 'published' where id = 'c0000000-0000-0000-0000-000000000002'$$,
+  '23514', null, 'course cannot be published without syllabus version and review dates');
 
 select * from finish();
 rollback;

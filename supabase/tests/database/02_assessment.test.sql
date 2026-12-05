@@ -9,7 +9,7 @@ insert into public.user_roles (user_id, role) values ('33333333-3333-3333-3333-3
 insert into public.qualifications (id, slug, name, status) values ('a0000000-0000-0000-0000-000000000001', 'q', 'Q', 'published');
 insert into public.exam_levels (id, qualification_id, slug, name, status) values ('a0000000-0000-0000-0000-000000000002', 'a0000000-0000-0000-0000-000000000001', 'l', 'L', 'published');
 insert into public.subjects (id, exam_level_id, slug, name, status) values ('a0000000-0000-0000-0000-000000000003', 'a0000000-0000-0000-0000-000000000002', 's', 'S', 'published');
-insert into public.courses (id, subject_id, slug, title, status) values ('c0000000-0000-0000-0000-000000000001', 'a0000000-0000-0000-0000-000000000003', 'c', 'C', 'published');
+insert into public.courses (id, subject_id, slug, title, status, syllabus_version, technical_ref_date, last_review_on, next_review_on) values ('c0000000-0000-0000-0000-000000000001', 'a0000000-0000-0000-0000-000000000003', 'c', 'C', 'published', 'T', '2026-01-01', '2026-01-02', '2027-01-02');
 insert into public.assessments (id, course_id, title, pass_mark_percent, max_attempts, status) values
   ('ab000000-0000-0000-0000-000000000001', 'c0000000-0000-0000-0000-000000000001', 'Quiz', 50, 1, 'published');
 insert into public.questions (id, assessment_id, type, prompt, marks, position) values

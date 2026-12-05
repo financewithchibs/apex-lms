@@ -9,12 +9,12 @@ insert into public.exam_levels (id, qualification_id, slug, name, status, sort_o
   ('10000000-0000-0000-0000-000000000002', '10000000-0000-0000-0000-000000000001', 'sample-level', 'Sample Level', 'published', 1);
 insert into public.subjects (id, exam_level_id, slug, code, name, status, sort_order) values
   ('10000000-0000-0000-0000-000000000003', '10000000-0000-0000-0000-000000000002', 'sample-subject', 'S1', 'Sample Subject', 'published', 1);
-insert into public.courses (id, subject_id, slug, title, summary, description, outcomes, price_minor, currency, access_days, status, syllabus_version) values
+insert into public.courses (id, subject_id, slug, title, summary, description, outcomes, price_minor, currency, access_days, status, syllabus_version, technical_ref_date, last_review_on, next_review_on) values
   ('10000000-0000-0000-0000-000000000010', '10000000-0000-0000-0000-000000000003', 'sample-course', 'Sample Course',
    'A placeholder course used to test the catalogue locally.', 'This text is sample data for local development.',
-   '["Sample outcome one", "Sample outcome two"]', 120000, 'ZMW', 365, 'published', 'Sample 2026'),
+   '["Sample outcome one", "Sample outcome two"]', 120000, 'ZMW', 365, 'published', 'Sample 2026', '2026-11-01', '2026-11-15', '2027-11-15'),
   ('10000000-0000-0000-0000-000000000011', '10000000-0000-0000-0000-000000000003', 'sample-draft-course', 'Sample Draft Course',
-   'Draft: must not appear publicly.', '', '[]', 90000, 'ZMW', 180, 'draft', null);
+   'Draft: must not appear publicly.', '', '[]', 90000, 'ZMW', 180, 'draft', null, null, null, null);
 insert into public.modules (id, course_id, title, position, status) values
   ('10000000-0000-0000-0000-000000000020', '10000000-0000-0000-0000-000000000010', 'Sample Module A', 1, 'published'),
   ('10000000-0000-0000-0000-000000000021', '10000000-0000-0000-0000-000000000010', 'Sample Module B', 2, 'published');

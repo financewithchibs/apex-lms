@@ -363,14 +363,14 @@ isOneToOne: false
                   ]
                 },"lesson_reviews": {
                   Row: {
-                    "ai_recommendation": Database["public"]['Enums']["aqm_recommendation"] | null,"corrective_actions": string,"created_at": string,"critical_defects": string,"decided_at": string | null,"decided_by": string | null,"human_decision": Database["public"]['Enums']["aqm_decision"],"id": string,"lesson_id": string,"production_review_passed": boolean,"rejection_conditions": (string)[],"reviewed_on": string,"reviewer_id": string | null,"score_accuracy": number,"score_application": number,"score_audio": number,"score_depth": number,"score_exam": number,"score_instruction": number,"score_syllabus": number,"score_visual": number,"syllabus_version": string | null,"total": number | null,"updated_at": string,"version_label": string,"aqm_review_passes": boolean | null
+                    "ai_recommendation": Database["public"]['Enums']["aqm_recommendation"] | null,"corrective_actions": string,"created_at": string,"critical_defects": string,"decided_at": string | null,"decided_by": string | null,"evidence": NonNullable<Json>,"human_decision": Database["public"]['Enums']["aqm_decision"],"id": string,"lesson_id": string,"production_review_passed": boolean,"rejection_conditions": (string)[],"reviewed_on": string,"reviewer_id": string | null,"score_accuracy": number,"score_application": number,"score_audio": number,"score_depth": number,"score_exam": number,"score_instruction": number,"score_syllabus": number,"score_visual": number,"syllabus_version": string | null,"total": number | null,"unverified_matters": string,"updated_at": string,"version_label": string,"aqm_review_passes": boolean | null
                   }
                   ComputedFields: "aqm_review_passes"
                   Insert: {
-                    "ai_recommendation"?: Database["public"]['Enums']["aqm_recommendation"] | null,"corrective_actions"?: string,"created_at"?: string,"critical_defects"?: string,"decided_at"?: string | null,"decided_by"?: string | null,"human_decision"?: Database["public"]['Enums']["aqm_decision"],"id"?: string,"lesson_id": string,"production_review_passed"?: boolean,"rejection_conditions"?: (string)[],"reviewed_on"?: string,"reviewer_id"?: string | null,"score_accuracy": number,"score_application": number,"score_audio": number,"score_depth": number,"score_exam": number,"score_instruction": number,"score_syllabus": number,"score_visual": number,"syllabus_version"?: string | null,"total"?: never,"updated_at"?: string,"version_label": string
+                    "ai_recommendation"?: Database["public"]['Enums']["aqm_recommendation"] | null,"corrective_actions"?: string,"created_at"?: string,"critical_defects"?: string,"decided_at"?: string | null,"decided_by"?: string | null,"evidence"?: NonNullable<Json>,"human_decision"?: Database["public"]['Enums']["aqm_decision"],"id"?: string,"lesson_id": string,"production_review_passed"?: boolean,"rejection_conditions"?: (string)[],"reviewed_on"?: string,"reviewer_id"?: string | null,"score_accuracy": number,"score_application": number,"score_audio": number,"score_depth": number,"score_exam": number,"score_instruction": number,"score_syllabus": number,"score_visual": number,"syllabus_version"?: string | null,"total"?: never,"unverified_matters"?: string,"updated_at"?: string,"version_label": string
                   }
                   Update: {
-                    "ai_recommendation"?: Database["public"]['Enums']["aqm_recommendation"] | null,"corrective_actions"?: string,"created_at"?: string,"critical_defects"?: string,"decided_at"?: string | null,"decided_by"?: string | null,"human_decision"?: Database["public"]['Enums']["aqm_decision"],"id"?: string,"lesson_id"?: string,"production_review_passed"?: boolean,"rejection_conditions"?: (string)[],"reviewed_on"?: string,"reviewer_id"?: string | null,"score_accuracy"?: number,"score_application"?: number,"score_audio"?: number,"score_depth"?: number,"score_exam"?: number,"score_instruction"?: number,"score_syllabus"?: number,"score_visual"?: number,"syllabus_version"?: string | null,"total"?: never,"updated_at"?: string,"version_label"?: string
+                    "ai_recommendation"?: Database["public"]['Enums']["aqm_recommendation"] | null,"corrective_actions"?: string,"created_at"?: string,"critical_defects"?: string,"decided_at"?: string | null,"decided_by"?: string | null,"evidence"?: NonNullable<Json>,"human_decision"?: Database["public"]['Enums']["aqm_decision"],"id"?: string,"lesson_id"?: string,"production_review_passed"?: boolean,"rejection_conditions"?: (string)[],"reviewed_on"?: string,"reviewer_id"?: string | null,"score_accuracy"?: number,"score_application"?: number,"score_audio"?: number,"score_depth"?: number,"score_exam"?: number,"score_instruction"?: number,"score_syllabus"?: number,"score_visual"?: number,"syllabus_version"?: string | null,"total"?: never,"unverified_matters"?: string,"updated_at"?: string,"version_label"?: string
                   }
                   Relationships: [
                     {
@@ -757,7 +757,12 @@ isOneToOne: false
                 }
           }
           Functions: {
-            "aqm_review_passes":
+            "admin_list_users":
+{ Args: { "p_limit"?: number,"p_offset"?: number,"p_search"?: string,"p_user"?: string }; Returns: {
+              "active_enrolments": number,"created_at": string,"email": string,"full_name": string,"id": string,"last_sign_in_at": string,"phone": string,"roles": (Database["public"]['Enums']["app_role"])[],"status": Database["public"]['Enums']["account_status"]
+            }[]
+                           },
+"aqm_review_passes":
 { Args: { "r": Omit<Database["public"]['Tables']["lesson_reviews"]['Row'], Database["public"]['Tables']["lesson_reviews"]['ComputedFields']> }; Returns: boolean
                            },
 "can_access_course":
@@ -786,6 +791,12 @@ isOneToOne: false
                            },
 "is_super_admin":
 { Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"move_lesson":
+{ Args: { "p_direction": number,"p_lesson": string }; Returns: undefined
+                           },
+"move_module":
+{ Args: { "p_direction": number,"p_module": string }; Returns: undefined
                            },
 "record_lesson_progress":
 { Args: { "p_completed"?: boolean,"p_lesson": string,"p_position_seconds": number }; Returns: undefined
