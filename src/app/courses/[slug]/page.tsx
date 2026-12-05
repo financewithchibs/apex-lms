@@ -136,7 +136,7 @@ async function CourseView({ params, searchParams }: PageProps<"/courses/[slug]">
               <details open={i === 0}>
                 <summary className="flex cursor-pointer flex-wrap justify-between gap-2 p-4 font-semibold text-navy">
                   <span>Module {i + 1}: {m.title}</span>
-                  <span className="text-sm font-normal text-slate">{m.lessons.length} lessons</span>
+                  <span className="text-sm font-normal text-slate">{m.lessons.length} lesson{m.lessons.length === 1 ? "" : "s"}</span>
                 </summary>
                 <ol className="flex flex-col border-t border-line-soft">
                   {m.lessons.map((l) => (

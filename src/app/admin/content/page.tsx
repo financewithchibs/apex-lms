@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { StatusBadge } from "@/components/forms/inputs";
 import { createClient } from "@/lib/supabase/server";
-import { FaqForm, PageForm } from "./content-forms";
+import { AnnouncementForm, FaqForm, PageForm } from "./content-forms";
 
 export const metadata: Metadata = { title: "Site content" };
 
@@ -13,10 +13,13 @@ const REQUIRED_PAGES = [
 
 export default async function ContentPage() {
   const supabase = await createClient();
-  const [{ data: faqs }, { data: pages }] = await Promise.all([
+  const [{ data: faqs }, { data: pages }, { data: announcements }, { data: courses }] = await Promise.all([
     supabase.from("faqs").select("*").order("position"),
     supabase.from("site_content").select("*").like("key", "legal.%").order("key"),
+    supabase.from("announcements").select("*").order("created_at", { ascending: false }).limit(50),
+    supabase.from("courses").select("id, title").order("title"),
   ]);
+  const courseOptions = (courses ?? []).map((c) => ({ value: c.id, label: c.title }));
   const byKey = new Map((pages ?? []).map((p) => [p.key, p]));
   const extra = (pages ?? []).filter((p) => !REQUIRED_PAGES.some((r) => r.key === p.key));
 
@@ -41,6 +44,20 @@ export default async function ContentPage() {
         <details className="rounded-xl border border-dashed border-line p-4">
           <summary className="cursor-pointer font-semibold text-navy">+ Add another legal page</summary>
           <div className="pt-3"><PageForm /></div>
+        </details>
+      </section>
+
+      <section className="flex flex-col gap-3 rounded-2xl border border-line bg-white p-5">
+        <h2 className="text-xl font-bold">Announcements (student dashboard)</h2>
+        {(announcements ?? []).map((a) => (
+          <details key={a.id} className="rounded-xl ring-1 ring-line">
+            <summary className="flex cursor-pointer flex-wrap items-center gap-3 p-4 font-semibold text-navy">{a.title} <StatusBadge status={a.status} /></summary>
+            <div className="border-t border-line-soft p-4"><AnnouncementForm item={a} courses={courseOptions} /></div>
+          </details>
+        ))}
+        <details className="rounded-xl border border-dashed border-line p-4">
+          <summary className="cursor-pointer font-semibold text-navy">+ Add announcement</summary>
+          <div className="pt-3"><AnnouncementForm courses={courseOptions} /></div>
         </details>
       </section>
 

@@ -2,7 +2,7 @@
 
 import { ActionForm } from "@/components/forms/action-form";
 import { Input, Select, STATUS_OPTIONS, TextArea } from "@/components/forms/inputs";
-import { saveFaq, savePage } from "./actions";
+import { saveAnnouncement, saveFaq, savePage } from "./actions";
 
 type Faq = { id: string; question: string; answer: string; position: number; status: string };
 
@@ -44,6 +44,30 @@ export function PageForm({ page, fixedKey }: { page?: Page; fixedKey?: string })
             <TextArea label="Text" name="body" rows={12} defaultValue={page?.body} error={s.errors?.body}
               hint="Plain text. Blank lines separate paragraphs. Have legal pages reviewed by a qualified adviser before publishing." />
           </div>
+        </>
+      )}
+    </ActionForm>
+  );
+}
+
+type Announcement = { id: string; course_id: string | null; title: string; body: string; status: string };
+
+export function AnnouncementForm({ item, courses }: { item?: Announcement; courses: { value: string; label: string }[] }) {
+  return (
+    <ActionForm action={saveAnnouncement} resetOnSuccess={!item} submitLabel={item ? "Save announcement" : "Add announcement"} className="grid gap-3 sm:grid-cols-2">
+      {(s) => (
+        <>
+          {item && <input type="hidden" name="id" value={item.id} />}
+          <Input label="Title" name="title" defaultValue={item?.title} required error={s.errors?.title} />
+          <Select label="Audience" name="course_id" defaultValue={item?.course_id ?? ""}
+            options={[{ value: "", label: "All signed-in students" }, ...courses.map((c) => ({ value: c.value, label: `Students of ${c.label}` }))]} />
+          <div className="sm:col-span-2"><TextArea label="Message" name="body" rows={3} defaultValue={item?.body} /></div>
+          <Select label="Status" name="status" defaultValue={item?.status ?? "draft"} options={STATUS_OPTIONS.slice(0, 2)} />
+          {item && (
+            <label className="flex items-center gap-2 text-sm text-red-800">
+              <input type="checkbox" name="delete" className="size-4 accent-red-700" /> Delete when saving
+            </label>
+          )}
         </>
       )}
     </ActionForm>
