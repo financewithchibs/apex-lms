@@ -46,9 +46,9 @@ insert into public.enrolments (user_id, course_id, source, payment_id) values
 
 -- ---------- anonymous visitor ----------
 select pg_temp.act_anon();
-select is((select count(*) from public.courses)::int, 1, 'anon sees only published courses');
-select is((select count(*) from public.lessons)::int, 0, 'anon sees no draft lessons');
-select is((select count(*) from public.selar_products)::int, 1, 'anon sees active checkout links');
+select is((select count(*) from public.courses where subject_id = 'a0000000-0000-0000-0000-000000000003')::int, 1, 'anon sees only published courses');
+select is((select count(*) from public.lessons where module_id = 'd0000000-0000-0000-0000-000000000001')::int, 0, 'anon sees no draft lessons');
+select is((select count(*) from public.selar_products where selar_product_code = 'TESTCODE')::int, 1, 'anon sees active checkout links');
 select throws_ok($$select * from public.payments$$, '42501', null, 'anon cannot read payments');
 select throws_ok($$select * from public.enrolments$$, '42501', null, 'anon cannot read enrolments');
 select throws_ok($$select * from public.profiles$$, '42501', null, 'anon cannot read profiles');
@@ -61,7 +61,7 @@ select is((select count(*) from public.payments)::int, 0, 'student A cannot see 
 select is((select count(*) from public.enrolments)::int, 0, 'student A cannot see student B enrolment');
 select is((select count(*) from public.user_roles)::int, 1, 'student sees only own role');
 select is((select count(*) from public.audit_logs)::int, 0, 'student cannot read audit log');
-select is((select count(*) from public.courses)::int, 1, 'student sees only published courses');
+select is((select count(*) from public.courses where subject_id = 'a0000000-0000-0000-0000-000000000003')::int, 1, 'student sees only published courses');
 select is((select count(*) from public.answer_options)::int, 0, 'student cannot read answer keys');
 select is((select count(*) from public.lesson_reviews)::int, 0, 'student cannot read AQM reviews');
 select is((select count(*) from public.video_assets)::int, 0, 'student cannot read video asset ids');

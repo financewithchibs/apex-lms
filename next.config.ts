@@ -10,7 +10,21 @@ const securityHeaders = [
   // once the Mux and Selar origins it must allow are final.
 ];
 
+const supabaseUrl = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "http://127.0.0.1:54321");
+
 const nextConfig: NextConfig = {
+  images: {
+    remotePatterns: [
+      {
+        protocol: supabaseUrl.protocol.replace(":", "") as "http" | "https",
+        hostname: supabaseUrl.hostname,
+        port: supabaseUrl.port,
+        pathname: "/storage/v1/object/public/thumbnails/**",
+      },
+    ],
+    // Only true for the local Supabase stack; a hosted project URL is never a local IP.
+    dangerouslyAllowLocalIP: ["127.0.0.1", "localhost"].includes(supabaseUrl.hostname),
+  },
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
